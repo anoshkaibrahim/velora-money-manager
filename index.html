@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <title>VELORA — Manage Money. Master Your Future.</title>
-<meta name="claude:search" content="Velora is a personal money manager app with a dashboard, add transaction screen, history and settings. Track income, expenses, monthly budget and spending by category. Installable on a phone.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0f6b5c">
@@ -12,7 +11,6 @@
 <style>
 :root{--bg:#f6f3ee;--card:#fff;--ink:#1b2a2f;--mute:#6b7a7e;--line:#e4ded4;--accent:#0f6b5c;--on:#fff;--inc:#0f6b5c;--exp:#b8432f;--bar:#e9b44c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11191b;--card:#19262a;--ink:#eef2f0;--mute:#93a4a8;--line:#27373b;--accent:#4fc3a8;--on:#0b1a17;--inc:#4fc3a8;--exp:#f08a73;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#11191b;--card:#19262a;--ink:#eef2f0;--mute:#93a4a8;--line:#27373b;--accent:#4fc3a8;--on:#0b1a17;--inc:#4fc3a8;--exp:#f08a73;color-scheme:dark}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.45 "Instrument Sans",system-ui,sans-serif}
@@ -70,25 +68,15 @@ nav button.on{color:var(--accent)}
 <div class="bal" id="bal">Rs 0</div>
 <div class="row"><div><small>Income</small><b id="inc">Rs 0</b></div><div><small>Expenses</small><b id="exp">Rs 0</b></div></div>
 </div>
-<section>
-<h2>This month's budget</h2>
-<div id="bud"></div>
-</section>
-<section>
-<h2>Last 7 days</h2>
-<div class="chart" id="chart"></div>
-</section>
-<section>
-<h2>Top categories</h2>
-<div id="cats"></div>
-</section>
+<section><h2>This month's budget</h2><div id="bud"></div></section>
+<section><h2>Last 7 days</h2><div class="chart" id="chart"></div></section>
+<section><h2>Top categories</h2><div id="cats"></div></section>
 <section>
 <h2>Latest</h2>
 <div id="latest"></div>
 <button class="link" data-go="hist" type="button">See all transactions</button>
 </section>
 </div>
-
 <div class="page" id="p-add">
 <section style="margin-top:0">
 <h2>Add a transaction</h2>
@@ -149,7 +137,7 @@ function show(p){
 ["home","add","hist","set"].forEach(function(n){$("p-"+n).className="page"+(n==p?" on":"")});
 var b=document.querySelectorAll("nav button");for(var i=0;i<b.length;i++)b[i].className=b[i].getAttribute("data-go")==p?"on":"";
 window.scrollTo(0,0)}
-function render(){
+  function render(){
 var i=0,e=0,by={},now=new Date(),mSpent=0;
 tx.forEach(function(t){var d=day(t);if(t.type=="income")i+=t.amount;else{e+=t.amount;by[t.cat]=(by[t.cat]||0)+t.amount;if(d.getMonth()==now.getMonth()&&d.getFullYear()==now.getFullYear())mSpent+=t.amount}});
 $("bal").textContent=rs(i-e);$("inc").textContent=rs(i);$("exp").textContent=rs(e);
